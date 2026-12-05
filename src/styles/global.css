@@ -149,7 +149,7 @@ td.rating { font-weight: 700; }
 
 .chip, .step { height: 34px; padding: 0 12px; }
 .toolbar .chip { background: transparent; }
-.chip.is-on, .step.is-on, .primary {
+.chip.is-on, .step.is-on, .submit-button.is-ready {
   background: var(--green);
   color: var(--green-ink);
 }
@@ -159,7 +159,7 @@ td.rating { font-weight: 700; }
   color: var(--ink);
   font-size: 13px;
 }
-.primary { height: 44px; padding: 0 18px; font-weight: 700; }
+.submit-button { height: 44px; padding: 0 18px; font-weight: 700; }
 .text-button { background: transparent; color: var(--green); font-weight: 700; }
 .text-button:hover { text-decoration: underline; }
 

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 export function EditDialog({ movie, onClose, setMovies, setError }) {
   const [draft, setDraft] = useState({ title: "", rating: "", summary: "" });
+  const [draftMovieId, setDraftMovieId] = useState(null);
 
   useEffect(() => {
     if (!movie) return;
@@ -10,6 +11,7 @@ export function EditDialog({ movie, onClose, setMovies, setError }) {
       rating: movie.rating === "—" ? "" : String(movie.rating),
       summary: movie.summary,
     });
+    setDraftMovieId(movie.id);
   }, [movie]);
 
   if (!movie) return null;
@@ -18,6 +20,12 @@ export function EditDialog({ movie, onClose, setMovies, setError }) {
     const { name, value } = event.target;
     setDraft((current) => ({ ...current, [name]: value }));
   }
+
+  const isDirty =
+    draftMovieId === movie.id &&
+    (draft.title !== movie.title ||
+      draft.rating !== (movie.rating === "—" ? "" : String(movie.rating)) ||
+      draft.summary !== movie.summary);
 
   function saveMovie(event) {
     event.preventDefault();
@@ -77,7 +85,7 @@ export function EditDialog({ movie, onClose, setMovies, setError }) {
           <input name="summary" value={draft.summary} onChange={updateField} />
         </label>
         <div className="dialog-actions">
-          <button className="primary" type="submit">
+          <button className={`submit-button${isDirty ? " is-ready" : ""}`} type="submit">
             Save
           </button>
           <button type="button" onClick={onClose}>

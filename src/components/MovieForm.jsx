@@ -17,6 +17,8 @@ export function MovieForm({ setMovies, setError, onAdded }) {
     setDraft((current) => ({ ...current, [name]: value }));
   }
 
+  const isDirty = Object.values(draft).some((value) => value !== "");
+
   function addMovie(event) {
     event.preventDefault();
     const title = draft.title.trim();
@@ -50,6 +52,8 @@ export function MovieForm({ setMovies, setError, onAdded }) {
       runtime: "—",
       status: "Added",
       language: "—",
+      isUserAdded: true,
+      addedAt: Date.now(),
     };
 
     setMovies((current) => [movie, ...(Array.isArray(current) ? current : [])]);
@@ -86,7 +90,7 @@ export function MovieForm({ setMovies, setError, onAdded }) {
         Description
         <input name="summary" value={draft.summary} onChange={updateField} />
       </label>
-      <button className="primary" type="submit">
+      <button className={`submit-button${isDirty ? " is-ready" : ""}`} type="submit">
         Add show
       </button>
     </form>

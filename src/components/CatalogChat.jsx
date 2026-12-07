@@ -26,15 +26,31 @@ export function CatalogChat({ shows }) {
     setIsSending(true);
 
     try {
-      const response = await fetch("/api/chat", {
+      const response = await fetch(`${import.meta.env.BASE_URL}api/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ question: text, history, shows }),
       });
-      const result = await response.json();
+      const contentType = response.headers.get("content-type") || "";
+      if (!contentType.includes("application/json")) {
+        throw new Error(
+          "The chat API is not available on this website yet. GitHub Pages only serves static files; deploy the chat server and route this API request to it."
+        );
+      }
+
+      let result;
+      try {
+        result = await response.json();
+      } catch {
+        throw new Error("The chat server returned an invalid response. Please try again later.");
+      }
 
       if (!response.ok) {
         throw new Error(result.error || "The chat service could not answer. Please try again.");
+      }
+
+      if (typeof result.answer !== "string") {
+        throw new Error("The chat server response did not contain an answer. Please try again later.");
       }
 
       setMessages((current) => [...current, { role: "assistant", text: result.answer }]);

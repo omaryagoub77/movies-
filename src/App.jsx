@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { AppShell } from "./components/AppShell";
+import { CatalogChat } from "./components/CatalogChat";
 import { CatalogTable } from "./components/CatalogTable";
 import { CatalogToolbar } from "./components/CatalogToolbar";
 import { CategoryStats } from "./components/CategoryStats";
@@ -67,6 +68,7 @@ export default function App() {
         />
       </main>
       <SiteFooter />
+      <CatalogChat shows={products} />
       <EditDialog
         movie={editing}
         onClose={() => setEditing(null)}
